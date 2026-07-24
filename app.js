@@ -29,10 +29,11 @@ let listFun = () => {
         inputData.style.boxShadow = "0 0 0 2px red"
     }
 }
-
+//onclick btn rendring task
 addbtn.addEventListener("click", (e) => {
     listFun()
 })
+//with enter btn rendring task with
 inputData.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
         listFun()
@@ -41,15 +42,16 @@ inputData.addEventListener("keydown", (e) => {
 
 
 function toDoLi(){
+    //total task counting
     totalTask.innerText = todoList.length
     pendingTask.innerText = todoList.length
-
+    //total complete task and uncomplete task count
     let pending = todoList.filter((item) => !item.todoStatus).length;
     let completed = todoList.filter((item) => item.todoStatus).length;
-
+// task pending or complete count
 pendingTask.innerText = pending;
 completeTask.innerText = completed;
-
+// do to list icon show or hidden logic
 if (todoList.length < 1) {
     taskbox.style.display = "block";
 } else {
@@ -59,7 +61,7 @@ if (todoList.length < 1) {
 taskShow.innerHTML = "";
 
 todoList.forEach((item,indexs)=>{
-
+//list design
     taskShow.innerHTML += `
         <li class="task-list">
             <div class="task-item">
@@ -77,7 +79,7 @@ todoList.forEach((item,indexs)=>{
         </li>
     `
 })
-
+//delete btn function
 let delbtn = document.querySelectorAll(".delete-btn")
     delbtn.forEach((btn, index) => {
     btn.addEventListener("click", () => {
@@ -90,7 +92,7 @@ let delbtn = document.querySelectorAll(".delete-btn")
         toDoLi()        
     })
 }) 
-
+//check mark update function
 let check_box = document.querySelectorAll(".check-mark")
 check_box.forEach((check,index)=>{
     check.addEventListener("change", () => {
@@ -107,6 +109,6 @@ check_box.forEach((check,index)=>{
     })
 })
 }
-
+// show data on loading page
 toDoLi()
  
